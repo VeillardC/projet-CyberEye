@@ -1,0 +1,17 @@
+Lancer Xampp : 
+
+- apache
+- mysql 
+- cliquer sur admin à côté de mysql
+
+
+Puis lancer cybereye_api dans terminal :
+
+cd {emplacement cybereye_api}
+npm start
+
+
+Ensuite lancer cybereye_fe sur 2ème terminal :
+
+cd {emplacement cybereye_fe}
+npm run dev

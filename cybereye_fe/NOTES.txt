@@ -1,0 +1,4 @@
+Mise en prod :
+- préparer cybereye pour être utilisable et avoir nom de domaine + certificat HTTPS
+- remplacer bdd test par vrai bdd
+

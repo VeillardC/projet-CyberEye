@@ -1,0 +1,9 @@
+- lancer Xampp : 
+    - apache
+    - mysql 
+        - cliquer sur admin à côté de mysql
+
+
+- Dans terminal :
+cd {emplacement cybereye_api}
+npm start

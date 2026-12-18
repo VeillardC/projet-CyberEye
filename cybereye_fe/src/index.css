@@ -1,0 +1,1134 @@
+/* styles de base - variables CSS et configuration globale */
+:root {
+  --text-m: #f5f5f5;              /* texte principal (titres) */
+  --text: #e0e0e0;                /* texte secondaire (description) */
+  --bg: #1A1A1A;                  /* arrière plan principal */
+  --bg-card: rgba(27, 27, 29, 0.8);             /* bulle */
+  --bg-card-dark: #050608;        /* bulle sombre */
+  --bg-dark: #161616;             /* arrière plan sombre */
+  --border: rgba(78, 78, 88, 0.8);              /* bordure */
+  --accent: #4a9eff;
+  --accent-hover: #2d7dd2;
+  --delete: #ef4444;
+  --add: #22c55e;
+  --reset: #f59e0b;
+
+
+  /* ===== STYLE V1 ===== */
+
+  /*--bg: #141431;*/                  /* arrière plan principal */
+  /*--bg-card: #1a2b53;*/             /* bulle */
+  /*--bg-card-dark: #112149;*/        /* bulle sombre (seulement utilisé dans panel admin pour le moment) */
+  /*--bg-dark: #0b0b2e;*/             /* arrière plan sombre */
+  /*--border: #3b3b92;*/              /* bordure */
+
+
+  /* ===== HOVERS NON UTILISES ===== */
+
+  /*--delete-hover: #dc2626;*/
+  /*--add-hover : #15803d;*/ 
+  /*--reset-hover : #d97706;*/
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;        /* police */
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 16px/150% var(--sans);                              /* taille police */
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* reset box-sizing pour tous les éléments */
+* {
+  box-sizing: border-box;
+}
+
+/* reset marges et paddings du body */
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* conteneur principal de l'application React */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* styles communs aux titres */
+h1, h2, h3 {
+  font-weight: 600;
+  color: var(--text-m);
+  margin: 0;
+}
+
+/* taille h1 */
+h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+/* taille h2 */
+h2 {
+  font-size: 22px;
+}
+
+/* taille h3 */
+h3 {
+  font-size: 18px;
+}
+
+/* reset marge des paragraphes */
+p {
+  margin: 0;
+}
+
+/* styles des liens */
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* lien survolé */
+a:hover {
+  text-decoration: underline;
+}
+
+/* styles de base des boutons */
+button {
+  cursor: pointer;
+  font-family: var(--sans);
+}
+
+
+
+/* ===== NAVBAR / MENU PRINCIPAL ===== */
+
+/* conteneur principal de la navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: #000;
+  color: var(--text);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* conteneurs gauche/droite de la navbar */
+.navbar-left,
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* logo Grimoire à gauche de la navbar */
+.navbar-brand {
+  color: var(--text-m);
+  font-weight: 700;
+  font-size: 20px;
+  text-decoration: none;
+}
+/* survol logo Grimoire */
+.navbar-brand:hover {
+  text-decoration: none;
+  color: var(--text-m);
+}
+
+/* texte utilisateur cliquable */
+.navbar-user {
+  padding: 6px 14px;
+  background: #fff;
+  color: #000;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+/* survol texte utilisateur */
+.navbar-user:hover {
+  background: #ccc;
+  color: #000;
+}
+
+/* dropdown avec infos détaillées utilisateur */
+.navbar-user-dropdown {
+  position: relative;
+}
+/* dropdown avec infos détaillées utilisateur */
+.navbar-user-info {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 8px;
+  padding: 12px 16px;
+  background: #000;
+  color: var(--text);
+  border-radius: 6px;
+  min-width: 220px;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* paragraphes dans le dropdown utilisateur */
+.navbar-user-info p {
+  margin: 4px 0;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+/* texte en gras dans le dropdown utilisateur */
+.navbar-user-info p strong {
+  opacity: 1;
+}
+
+/* liens du menu navbar */              /* pas utilisé */
+.navbar-link {
+  color: var(--text);
+  font-size: 14px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+/* survol des liens navbar */           /* pas utilisé */
+.navbar-link:hover {
+  background: rgba(255,255,255,0.1);
+  text-decoration: none;
+}
+
+/* conteneur bouton Panel Admin */      /* pas utilisé */
+.navbar-admin {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* select du bouton Panel Admin */      /* pas utilisé */
+.navbar-admin select {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* options du select Panel Admin */     /* pas utilisé */
+.navbar-admin select option {
+  background: var(--bg-card);
+  color: var(--text);
+}
+
+/* dropdown pour ajouter un scénario par domaine */
+.navbar-add-dropdown {
+  display: inline-block;
+}
+/* dropdown pour ajouter un scénario par domaine */
+.navbar-add-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  padding: 8px 0;
+  background: #000;
+  color: var(--text);
+  border-radius: 6px;
+  min-width: 150px;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* liens du dropdown ajout scénario */
+.navbar-add-link {
+  display: block;
+  padding: 8px 16px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+/* survol des liens dropdown ajout scénario */
+.navbar-add-link:hover {
+  background: rgba(255,255,255,0.1);
+  text-decoration: none;
+}
+
+
+
+/* ===== HEADER / EN-TETE PAGES ===== */
+
+/* en-tête des pages (espacement et alignement) */
+header {
+  padding: 60px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+}
+
+/* titre principal dans le header */
+header h1 {
+  margin-bottom: 4px;
+  font-size: 49px;
+}
+
+/* liens dans le header */
+header a {
+  font-size: 14px;
+}
+
+
+/* met titre entre logos */
+header .header-title-row {
+  display: flex;
+  align-items: center;
+  gap: 60px;                                      /* espacement entre titre et logos */
+  margin-bottom: -60px;                           /* espacement header et main */
+}
+
+
+
+/* ===== FILTRES SCENARIO ===== */
+
+/* liste horizontale des filtres par type d'entraînement */
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 0 24px 70px;                           /* espacement entre filtres et bulles scénario */
+}
+
+/* boutons filtre par type */
+nav ul li button {
+  padding: 8px 16px;                              /* dimension bouton */
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-card);
+  color: var(--text);
+  font-size: 14px;
+  transition: background 0.2s, color 0.2s;
+}
+/* survol bouton filtre */
+nav ul li button:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+/* clique d'un bouton filtre */
+nav ul li button:focus {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+/* filtre actif */
+nav ul li button.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* texte entre backticks : style code markdown cliquable */
+.code-inline {
+  display: inline-block;
+  padding: 1px 6px;
+  margin: 0 2px;
+  background: #505050;
+  color: var(--text);
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 0.9em;
+  cursor: pointer;
+  user-select: all;
+  transition: background 0.2s, color 0.2s;
+}
+/* survol texte code cliquable */
+.code-inline:hover {
+  background: #3d3d3d;
+  border-color: var(--accent);
+}
+
+
+
+/* ===== SCENARIO PAGE DETAILLE ===== */
+
+/* bouton retour : renvoie l'utilisateur dans la page précédente */
+header button.detail-btn-back {
+  padding: 6px 14px;
+  background: transparent;
+  color: #ccc;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+  margin-bottom: -60px;                               /* espacement entre bouton retour et titre + logos */
+}
+/* survol bouton retour */
+header button.detail-btn-back:hover {
+  background: #ccc;
+  color: #fff;
+}
+
+/* boutons ajouter et supprimer du gestionnaire dans page scénario détaillé */
+.detail-btn-gestionnaire {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+  position: relative;
+  padding-top: 20px;
+}
+
+/* positon des infos du scénario */
+main.scenario-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+  padding: 32px 24px;
+}
+
+/* taille du logo scénario dans page détaillé */
+.detail-scenario-icon {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  border-radius: 80px;
+  border: 2px solid var(--border);
+  background-color: var(--bg-dark);
+}
+
+/* taille du logo difficulté et type dans page détaillé */
+.detail-difficulty-icon,
+.detail-type-icon {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 60px;
+  border: 2px solid var(--border);
+  background-color: var(--bg-dark);
+}
+
+/* section description complète du scénario */
+.detail-description {
+  max-width: 70%;                /* espace max du texte */
+  text-align: center;
+}
+
+/* titre section description */
+.detail-description h2 {
+  font-size: 30px;
+  margin-bottom: 40px;              /* espacement entre titre et texte */
+}
+
+/* texte description scénario */
+.detail-description p {
+  white-space: pre-wrap;
+  line-height: 1.6;
+  color: var(--text);
+  word-break: break-word;
+  margin-bottom: 40px;
+}
+
+/* section technologies employées */
+.detail-tech {
+  max-width: 70%;                /* espace max du texte */
+  text-align: center;
+}
+
+/* titre section technologies */
+.detail-tech h2 {
+  font-size: 30px;
+  margin-bottom: 40px;              /* espacement entre titre et texte */
+}
+
+/* texte technologies employées */
+.detail-tech p {
+  line-height: 1.6;
+  color: var(--text);
+  word-break: break-word;
+  margin-bottom: 40px;
+}
+
+/* section topologie */
+.detail-topology {
+  max-width: 70%;                /* espace max du texte */
+  text-align: center;
+}
+
+/* titre section topologie */
+.detail-topology h2 {
+  font-size: 30px;
+  margin-bottom: 40px;              /* espacement entre titre et texte */
+}
+
+/* position capture d'écran topologie */
+.screenshot-topology {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 2px solid var(--border);
+}
+
+/* ligne titre avec logos (difficulté + nom + type) */
+.header-title-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* liste vide pour main (reset) */
+main ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+
+
+/* ===== PAGES RECHERCHE DE SCENARIOS ===== */
+
+/* bulles principal des pages de scénario */
+main {
+  padding: 16px 24px;
+  flex: 1;
+}
+
+/* liste des scénarios en grille de bulles */
+.scenario-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 100px;                      /* espacement entre les bulles */
+  justify-content: center;
+}
+
+/* dimension bulle scénario */
+.scenario-card {
+  width: 480px;                           /* largeur bulle */
+  flex-shrink: 0;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+
+/* propriétés des divisions de la bulle */
+.scenario-card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border-bottom: 2px solid var(--border);
+}
+
+/* 1ère division bulle */
+.scenario-card-title {
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  padding-top: 100px;
+  overflow: hidden;
+}
+
+/* boutons ajouter et supprimer du gestionnaire dans liste scénarios */
+.card-btn-gestionnaire {
+  left: 20px;
+  display: flex;
+  gap: 20px;
+  flex: 1;
+  position: relative;
+  padding-top: 20px;
+  margin-bottom: 20px;
+}
+
+
+/* logo difficulté dans bulle */
+.card-difficulty {
+  position: absolute;
+  top: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  background-color: var(--bg-dark);
+  flex-shrink: 0;
+}
+
+
+/* logo scénario dans bulle */
+.card-icon {
+  position: absolute;
+  top: 0px;
+  left: 50px;
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  background-color: var(--bg-dark);
+  flex-shrink: 0;
+}
+
+
+/* logo type entrainement dans bulle */
+.card-type {
+  position: absolute;
+  top: 0px;
+  right: 50px;
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  background-color: var(--bg-dark);
+  flex-shrink: 0;
+}
+
+
+/* logo scénario dans bulle */
+/*
+.card-icon {
+  margin-right: 4px;
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background-color: var(--bg-dark);
+  margin-bottom: 20px;
+}
+*/
+
+
+/* logo type entrainement dans bulle */
+/*
+.card-type {
+  margin-left: 4px;
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background-color: var(--bg-dark);
+  margin-bottom: 20px;
+}
+*/
+
+
+/* titre du scénario dans la bulle */
+.scenario-card-title h3 {
+  flex: 1;
+  text-align: center;
+  margin: 0;
+  font-size: 30px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+/* 2ème division bulle */
+/* description courte du scénario dans la bulle */
+.scenario-card-desc {
+  height: 200px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 18px;
+  color: var(--text);
+  text-align: center;
+  overflow-y: auto;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+/* 3ème division bulle */
+/* technologies employées dans la bulle */
+.scenario-card-tech {
+  height: 150px;
+  padding: 12px 16px;
+  font-size: 18px;
+  color: var(--text);
+  text-align: center;
+  overflow-y: auto;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+/* division 0 bulle */                                /* plus utilisé : page tous/scenarios n'existe plus pour le moment */
+/*
+.scenario-card-domain {
+  padding: 12px;
+  font-size: 18px;
+  color: var(--text);
+  text-align: center;
+  word-break: break-word;
+  background-color: var(--bg-card-dark);
+}
+  */
+
+/* lien vers un scénario */
+.scenario-link {
+  color: var(--accent);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* survol lien scénario */
+.scenario-link:hover {
+  text-decoration: underline;
+}
+
+/* titre dans lien scénario */
+.scenario-link h3 {
+  margin-top: 8px;
+}
+
+/* paragraphes dans liste scenario */           /* pas utilisé */
+/*
+main ul li p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--text);
+}
+*/
+
+
+/* ===== FORMULAIRES ===== */
+
+/* conteneur principal des formulaires */
+form {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* groupes de champs du formulaire */
+form div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* labels des champs */
+form label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-m);
+}
+
+/* champs de saisie (input, select, textarea) */
+form input,
+form select,
+form textarea {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: var(--sans);
+}
+
+/* état focus des champs */
+form input:focus,
+form select:focus,
+form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+/* bouton submit du formulaire */
+form button[type="submit"] {
+  padding: 10px 20px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+  transition: background 0.2s;
+}
+
+/* survol bouton submit (non désactivé) */
+form button[type="submit"]:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+/* bouton submit désactivé */
+form button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+
+/* ===== TABLEAU ADMIN ===== */
+
+/* tableau des utilisateurs/scénarios */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-card);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 14px;
+}
+
+/* en-tête du tableau */
+thead {
+  background: var(--bg-card-dark);
+  color: #fff;
+}
+
+/* cellules du tableau */
+th, td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+/* alignement vertical des cellules */
+td {
+  vertical-align: middle;
+}
+
+/* dernière colonne (boutons d'action) */
+td:last-child {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+
+
+/* ===== BOUTONS ===== */
+
+/* bouton ajouter utilisateur ou scénario */
+.btn-add {
+  padding: 6px 14px;
+  background: transparent;
+  color: var(--add);
+  border: 2px solid var(--add);
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+/* survol bouton ajouter */
+.btn-add:hover {
+  background: var(--add);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* bouton panel admin */
+.btn-panel-admin {
+  padding: 6px 14px;
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+/* survol bouton panel admin */
+.btn-panel-admin:hover {
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* bouton modifier utilisateur ou scénario */
+.btn-edit {
+  padding: 6px 14px;
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+/* survol bouton modifier */
+.btn-edit:hover {
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* bouton réinitialisation du mot de passe */
+.btn-reset {
+  padding: 6px 14px;
+  background: transparent;
+  color: var(--reset);
+  border: 2px solid var(--reset);
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+/* survol bouton reset */
+.btn-reset:hover {
+  background: var(--reset);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* bouton supprimer utilisateur ou scénario */
+.btn-delete {
+  padding: 6px 14px;
+  background: transparent;
+  color: var(--delete);
+  border: 2px solid var(--delete);
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+/* survol bouton supprimer */
+.btn-delete:hover {
+  background: var(--delete);
+  color: #fff;
+}
+
+/* boutons menu (accueil et déconnexion) */
+.btn-menu {
+  padding: 6px 14px;
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 4px;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+/* survol boutons menu */
+.btn-menu:hover {
+  background: rgba(255,255,255,0.15);
+  text-decoration: none;
+}
+
+/* bouton retour : renvoie l'utilisateur dans la page précédente */
+header button.btn-back {
+  padding: 6px 14px;
+  background: transparent;
+  color: #ccc;
+  border: 2px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+/* survol bouton retour */
+header button.btn-back:hover {
+  background: #ccc;
+  color: #fff;
+}
+
+
+
+/* ===== LOGIN PAGE ===== */
+
+/* centrage vertical et horizontal du formulaire login */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* fond avec image + overlay sombre */
+.fixed-background {
+  position: relative;
+  min-height: 100vh;
+}
+/* calque image de fond */
+.fixed-background::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('/images/fond_principal.png') center center / cover no-repeat;
+  z-index: -2;
+}
+/* calque overlay devant l'image */
+.fixed-background::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(25, 25, 25, 0.8);
+  z-index: -1;
+}
+
+
+
+/* ===== ACCUEIL ===== */
+
+/* section header page accueil */
+.acceuil-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+  margin-bottom: 40px;
+
+}
+
+/* espacement entre boutons domaine entraînement */
+#accueil-nav ul {
+  gap: 16px;
+}
+
+/* boutons domaine entrainement (LID, LIO, LII) */
+#accueil-nav ul li a {
+  padding: 10px 24px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+  gap: 16px;
+}
+/* survol boutons domaine */
+#accueil-nav ul li a:hover {
+  background: var(--accent-hover);
+  text-decoration: none;
+}
+
+/* bouton LIO non selectionnable si rôle ne permet pas */
+.nav-disabled {
+  padding: 10px 24px;
+  background: #ccc;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* positon des infos du scénario */
+main.acceuil-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+  padding: 32px 24px;
+}
+
+/* section into de l'acceuil */
+.acceuil-intro {
+  max-width: 70%;                /* espace max de la section */
+  text-align: center;
+}
+/* titre */
+.acceuil-intro h2 {
+  font-size: 30px;
+  margin-bottom: 40px;              /* espacement entre titre et texte */
+}
+/* texte */
+.acceuil-intro p {
+  line-height: 1.6;
+  color: var(--text);
+  word-break: break-word;
+  margin-bottom: 40px;
+}
+
+
+/* ===== LOGO ACY ===== */
+
+/* section header page accueil */
+.login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: -60px;
+}
+
+/* logo ACy */
+.acy-icon {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background-color: var(--bg-dark);
+}
+
+
+
+/* ===== FOND DE GRIMOIRE ===== */
+
+/* fond avec image + overlay sombre */
+.background {
+  position: relative;
+  min-height: 100vh;
+}
+/* calque image de fond */
+.background::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: url('/images/fond_principal.png') center center / cover no-repeat;
+
+  z-index: -2;
+}
+/* calque overlay devant l'image */
+.background::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(25, 25, 25, 0.8);
+  z-index: -1;
+}
